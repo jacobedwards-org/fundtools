@@ -1,0 +1,20 @@
+#!/usr/bin/awk -f
+# Add all the same symbols together, for example
+#
+# 	VB	1
+# 	VB	1
+#
+# would become
+#
+# 	VB	2
+
+{
+	IFS = "	"
+	OFS = IFS
+	amounts[$1] += $2
+}
+
+END {
+	for (amount in amounts)
+		print amount, amounts[amount]
+}
