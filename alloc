@@ -30,8 +30,8 @@ BEGIN {
 		next
 	}
 
-	if (NF <= 2 || $2 !~ /^[0-9]+([.][0-9]+)?$/)
-		die("Invalid entry")
+	if (NF < 2 || $2 !~ /^[0-9]+([.][0-9]+)?$/)
+		die($0 ": Invalid entry")
 
 	match($0, IFS);
 	first = substr($0, 1, RSTART + RLENGTH - 1)
